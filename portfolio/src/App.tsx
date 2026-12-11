@@ -12,11 +12,10 @@ import "./business.css";
 
 const projects = [
   { n:"01", name:"Synapse Memory", type:"AI INFRASTRUCTURE", desc:"Open-source memory infrastructure for AI applications, combining hybrid retrieval, token-aware context selection, tenant isolation and developer observability.", stack:["Python","FastAPI","PostgreSQL","pgvector"], url:"https://github.com/721189/Synapse-Memory", accent:"cyan", status:"OPEN SOURCE" },
-  { n:"02", name:"AetherLab", type:"ENVIRONMENTAL INTELLIGENCE", desc:"An environmental intelligence platform connecting satellite, weather and reanalysis data with evidence-grounded analysis workflows.", stack:["Python","Geospatial data","AI workflows","Data pipelines"], url:"https://github.com/721189/AetherLab", accent:"green", status:"INDEPENDENT BUILD" },
+  { n:"02", name:"Market Metrics", type:"RESEARCH AUTOMATION", desc:"An evidence-first market research workflow that separates source discovery, model reasoning, claim verification and deterministic calculations.", stack:["TypeScript","AI workflows","Research","APIs"], url:"https://github.com/721189/Market-Metrics", accent:"amber", status:"INDEPENDENT BUILD" },
   { n:"03", name:"SWARMOS", type:"AUTONOMOUS SYSTEMS", desc:"A research-oriented swarm orchestration framework exploring decentralized coordination, anomaly-aware validation, failure injection and recovery.", stack:["Multi-agent systems","Python","Simulation","Reliability"], url:"https://github.com/721189/SWARMOS", accent:"violet", status:"RESEARCH BUILD" },
-  { n:"04", name:"Market Metrics", type:"RESEARCH AUTOMATION", desc:"An evidence-first market research workflow that separates source discovery, model reasoning, claim verification and deterministic calculations.", stack:["TypeScript","AI workflows","Research","APIs"], url:"https://github.com/721189/Market-Metrics", accent:"amber", status:"INDEPENDENT BUILD" },
-  { n:"05", name:"OmniApply Agent", type:"AGENTIC WORKFLOWS", desc:"An AI-assisted workflow for organizing job research and preparing application materials from a candidate's technical footprint.", stack:["AI agents","Automation","Full-stack"], url:"https://github.com/721189/OmniApply-Agent", accent:"pink", status:"PROTOTYPE" },
-  { n:"06", name:"Swarm Robotics", type:"MULTI-AGENT SIMULATION", desc:"A simulation environment for decentralized robot coordination under communication constraints, packet loss and fault recovery.", stack:["Robotics","Simulation","TDMA","Python"], url:"https://github.com/721189/swarm-robotics", accent:"blue", status:"RESEARCH" }
+  { n:"04", name:"OmniApply Agent", type:"AGENTIC WORKFLOWS", desc:"An AI-assisted workflow for organizing job research and preparing application materials from a candidate's technical footprint.", stack:["AI agents","Automation","Full-stack"], url:"https://github.com/721189/OmniApply-Agent", accent:"pink", status:"PROTOTYPE" },
+  { n:"05", name:"AetherLab", type:"ENVIRONMENTAL INTELLIGENCE", desc:"An environmental intelligence platform connecting satellite, weather and reanalysis data with evidence-grounded analysis workflows.", stack:["Python","Geospatial data","AI workflows","Data pipelines"], url:"https://github.com/721189/AetherLab", accent:"green", status:"INDEPENDENT BUILD" }
 ];
 
 const services = [
@@ -90,7 +89,7 @@ function App() {
   return <div className="app-shell">
     <div className="noise"/>
     <header className="topbar">
-      <a className="brand" href="#home" onClick={close}><img className="brand-portrait" src="/shivam-portrait.webp" alt="Illustrated portrait of Shivam Singh" width="44" height="44" fetchPriority="high" decoding="async"/><span className="brand-name">Shivam Singh</span></a>
+      <a className="brand" href="#home" onClick={close}><span className="brand-mark" aria-hidden="true">S<span>.</span></span><span className="brand-name">Shivam Singh</span></a>
       <nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
         {[["Services","#services"],["Work","#projects"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>

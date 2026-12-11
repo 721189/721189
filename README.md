@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/721189/721189/main/assets/profile-hero.svg" alt="Shivam Singh — AI systems, full-stack engineering and autonomous agents" width="100%"/>
+<img src="./assets/profile-hero.svg" alt="Shivam Singh — AI systems, full-stack engineering and autonomous agents" width="100%"/>
 
 <a href="https://readme-typing-svg.demolab.com"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=70E1F5&center=true&vCenter=true&width=720&lines=Engineering+AI-powered+systems;Building+reliable+agents+and+developer+tools;Exploring+multi-agent+systems+%26+swarm+robotics;Turning+research+ideas+into+working+software" alt="Animated introduction"/></a>
 
@@ -16,12 +16,6 @@
 </div>
 
 ---
-
-## Interactive engineering portfolio
-
-Explore my interactive portfolio featuring a live 3D systems visualisation, selected engineering projects, research interests, and live GitHub metrics.
-
-**[Open the live portfolio →](https://shivam-engineering-portfolio.vercel.app/)** · [View source code](https://github.com/721189/721189/tree/main/portfolio)
 
 ## Remote engineering support
 
@@ -60,19 +54,17 @@ Python · FastAPI · PostgreSQL · pgvector · Node.js · React
 
 [PyPI package](https://pypi.org/project/synapse-memory-engine/) · [Repository](https://github.com/721189/Synapse-Memory)
 
-### 02 · [AetherLab](https://github.com/721189/AetherLab)
-**Environmental intelligence and autonomous-agent platform**
+### 02 · [Market Metrics](https://github.com/721189/Market-Metrics)
+**Evidence-first market research system**
 
-A platform that brings geospatial and environmental observations together with evidence-grounded AI workflows.
+An autonomous research workflow designed around a clear separation between source evidence, model reasoning, and deterministic calculations.
 
-- Integrates weather, air-quality, satellite, and reanalysis data sources.
-- Tracks observation provenance and uncertainty.
-- Uses a provider-based ingestion architecture and asynchronous processing.
-- Connects retrieved evidence to AI-generated analysis.
+- Source discovery and evidence extraction.
+- Claim verification and citation-oriented reporting.
+- Structured research workflows and live progress events.
+- Deterministic financial calculations.
 
-Python · FastAPI · Next.js · PostgreSQL · Redis · Celery
-
-[Repository](https://github.com/721189/AetherLab)
+[Repository](https://github.com/721189/Market-Metrics)
 
 ### 03 · [SWARMOS](https://github.com/721189/SWARMOS)
 **Secure and resilient swarm orchestration research**
@@ -86,36 +78,26 @@ A research-oriented framework exploring decentralized coordination under communi
 
 [Repository](https://github.com/721189/SWARMOS)
 
-### 04 · [Swarm Robotics](https://github.com/721189/swarm-robotics)
-**Communication-constrained multi-agent simulation**
-
-A simulation environment for studying decentralized robot coordination with realistic communication constraints.
-
-- Local-neighbour coordination and task allocation.
-- TDMA scheduling and packet-loss modelling.
-- Fault recovery and performance measurements.
-- 2D/3D simulation visualizations and reproducible experiments.
-
-[Live simulation](https://swarm-robotics-cufdk4uidsgg22595mggw3.streamlit.app/) · [Repository](https://github.com/721189/swarm-robotics)
-
-### 05 · [Market Metrics](https://github.com/721189/Market-Metrics)
-**Evidence-first market research system**
-
-An autonomous research workflow designed around a clear separation between source evidence, model reasoning, and deterministic calculations.
-
-- Source discovery and evidence extraction.
-- Claim verification and citation-oriented reporting.
-- Structured research workflows and live progress events.
-- Deterministic financial calculations.
-
-[Repository](https://github.com/721189/Market-Metrics)
-
-### 06 · [OmniApply Agent](https://github.com/721189/OmniApply-Agent)
+### 04 · [OmniApply Agent](https://github.com/721189/OmniApply-Agent)
 **AI-assisted career workflow automation**
 
 An agent-oriented application for organizing job research and preparing application materials from a candidate's technical footprint.
 
 [Repository](https://github.com/721189/OmniApply-Agent)
+
+### 05 · [AetherLab](https://github.com/721189/AetherLab)
+**Environmental intelligence and autonomous-agent platform**
+
+A platform that brings geospatial and environmental observations together with evidence-grounded AI workflows.
+
+- Integrates weather, air-quality, satellite, and reanalysis data sources.
+- Tracks observation provenance and uncertainty.
+- Uses a provider-based ingestion architecture and asynchronous processing.
+- Connects retrieved evidence to AI-generated analysis.
+
+Python · FastAPI · Next.js · PostgreSQL · Redis · Celery
+
+[Repository](https://github.com/721189/AetherLab)
 
 ---
 
