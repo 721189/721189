@@ -22,7 +22,9 @@ const services = [
   { icon:Cpu, number:"01", title:"AI features & agent workflows", description:"Integrate model APIs into real product flows: retrieval and RAG, tool calling, structured outputs, evaluation and workflow automation.", tags:["LLM integrations","RAG","Agents"] },
   { icon:Code2, number:"02", title:"Full-stack product development", description:"Build and extend user-facing applications, API endpoints and database-backed features that fit an existing product and codebase.", tags:["React","TypeScript","Node.js"] },
   { icon:Database, number:"03", title:"Backend & data integrations", description:"Connect third-party services, design API contracts, implement ingestion workflows and work with relational stores and background jobs.", tags:["Python","FastAPI","PostgreSQL"] },
-  { icon:ShieldCheck, number:"04", title:"Testing & engineering handoff", description:"Investigate defects, add regression coverage, improve observability and leave behind clear setup notes and implementation documentation.", tags:["Testing","Reliability","Deployment"] }
+  { icon:ShieldCheck, number:"04", title:"Testing & engineering handoff", description:"Investigate defects, add regression coverage, improve observability and leave behind clear setup notes and implementation documentation.", tags:["Testing","Reliability","Deployment"] },
+  { icon:Globe2, number:"05", title:"Business websites & landing pages", description:"Create responsive, fast websites for consultants, coaching businesses, shops and service providers, with clear calls to action and straightforward content management needs.", tags:["Responsive design","SEO foundations","Lead generation"] },
+  { icon:Database, number:"06", title:"Business dashboards & internal tools", description:"Turn repetitive spreadsheet or admin workflows into focused web tools with forms, dashboards, database-backed records and role-appropriate access.", tags:["Dashboards","CRUD workflows","SQL"] }
 ];
 
 const workflow = [
@@ -105,7 +107,7 @@ function App() {
             AI-powered<br/>products and<br/><em>reliable systems</em><span className="period">.</span>
           </motion.h1>
           <motion.p className="hero-description" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:0.28,duration:0.7}}>
-            I help software companies and AI teams move scoped engineering work forward — from full-stack features and AI integrations to backend systems, testing and clean handoffs.
+            I build practical digital products for two kinds of clients: software teams that need dependable engineering capacity, and businesses that need a stronger website, workflow or internal tool.
           </motion.p>
           <motion.div className="hero-actions" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.5}}>
             <a className="button-primary" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={16}/></a>
@@ -130,15 +132,15 @@ function App() {
       <section className="section-wrap service-section" id="services">
         <div className="section-kicker"><span>01 / ENGINEERING SUPPORT</span><span>WAYS TO COLLABORATE</span></div>
         <div className="service-heading">
-          <div><p className="eyebrow">PRACTICAL, SCOPED DELIVERY</p><h2>Extra engineering<br/><em>capacity when you need it.</em></h2></div>
-          <p className="service-intro">Work can start with one clearly defined feature, integration or paid pilot — designed around your existing product, codebase and delivery process.</p>
+          <div><p className="eyebrow">PRACTICAL, SCOPED DELIVERY</p><h2>Build what your<br/><em>next stage needs.</em></h2></div>
+          <p className="service-intro">From a scoped feature inside an existing product to a new business website or workflow tool, every engagement starts with a clear outcome, scope and review point.</p>
         </div>
         <div className="service-grid">{services.map((service,index)=><motion.article className="service-card" key={service.number} initial={reduce?false:"hidden"} whileInView="show" viewport={{once:true,amount:0.18}} variants={{hidden:{opacity:0,y:22},show:{opacity:1,y:0,transition:{duration:0.45,delay:index*0.06}}}}>
           <div className="service-card-top"><service.icon size={20}/><span>{service.number}</span></div>
           <h3>{service.title}</h3><p>{service.description}</p>
           <div className="chips">{service.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
         </motion.article>)}</div>
-        <div className="fit-strip"><span>GOOD FIT FOR</span><p>Agency overflow <b>·</b> Feature implementation <b>·</b> AI integrations <b>·</b> Backend/API work <b>·</b> Short engineering sprints</p></div>
+        <div className="fit-strip"><span>GOOD FIT FOR</span><p>Agency overflow <b>·</b> Product features <b>·</b> AI integrations <b>·</b> Business websites <b>·</b> Landing pages <b>·</b> Dashboards & internal tools</p></div>
       </section>
 
       <section className="section-wrap about-section" id="about">
@@ -148,7 +150,7 @@ function App() {
           <motion.div className="about-copy" initial={reduce?false:"hidden"} whileInView="show" viewport={{once:true,amount:0.25}} variants={reveal}>
             <p className="lead">I’m an independent engineering contributor and an IIT Madras BS student focused on AI engineering and full-stack systems.</p>
             <p>I build across AI infrastructure, agentic workflows, data-intensive applications and autonomous systems. I enjoy the complete engineering loop: understanding a requirement, designing the implementation, testing important failure paths and documenting what ships.</p>
-            <p>For agency and product teams, I’m most useful on well-scoped technical work that can be reviewed against clear acceptance criteria. I work remotely from India and can collaborate asynchronously with an existing team.</p>
+            <p>For software teams, I take on clearly scoped implementation work that fits an existing codebase and review process. For business owners, I focus on practical websites and tools that solve a defined customer or operational problem. I work remotely from India and agree on deliverables before starting.</p>
             <a className="text-link" href="https://github.com/721189?tab=repositories" target="_blank" rel="noreferrer">INSPECT THE CODE <ArrowUpRight size={15}/></a>
           </motion.div>
         </div>
@@ -205,9 +207,9 @@ function App() {
         <div className="section-kicker"><span>07 / START A CONVERSATION</span><span>REMOTE COLLABORATION</span></div>
         <p className="eyebrow">NEED AN EXTRA ENGINEERING HAND?</p>
         <h2>Let’s move your<br/><em>next deliverable.</em></h2>
-        <p className="contact-copy">Send the task, the current stack and what a successful handoff looks like. I’ll review the requirements and respond about fit and scope.</p>
+        <p className="contact-copy">Whether you’re an agency with a development backlog or a business owner planning a website or workflow tool, share the goal, timeline and any existing materials. I’ll review the requirements and reply with a realistic scope and next step.</p>
         <div className="contact-actions"><a className="button-primary" href={contactUrl} target="_blank" rel="noreferrer">MESSAGE ON LINKEDIN <ArrowUpRight size={16}/></a><a className="button-quiet" href="https://github.com/721189" target="_blank" rel="noreferrer"><Github size={16}/> REVIEW GITHUB</a></div>
-        <p className="contact-note">For software agencies, AI studios and early-stage product teams seeking scoped remote engineering support.</p>
+        <p className="contact-note">For agencies and product teams: scoped engineering support. For businesses: websites, landing pages and focused internal tools. No inflated promises — scope, timeline and deliverables are agreed before work begins.</p>
       </div></section>
     </main>
 
