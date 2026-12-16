@@ -70,11 +70,11 @@ function NetworkCore() {
 function HeroScene() {
   const reduce=useReducedMotion();
   return <div className="scene">
-    <Canvas camera={{position:[0,0,6.5],fov:42}} dpr={[1,1.6]} gl={{alpha:true,antialias:true}}>
+    <Canvas camera={{position:[0,0,6.5],fov:42}} dpr={[1,1.25]} gl={{alpha:true,antialias:true}}>
       <ambientLight intensity={0.6}/>
       <Suspense fallback={null}>
         <Float speed={reduce?0:1.1} rotationIntensity={0.12} floatIntensity={0.25}><NetworkCore/></Float>
-        <Sparkles count={90} scale={7} size={1.5} speed={0.22} opacity={0.55} color="#73e8f3"/>
+        <Sparkles count={60} scale={7} size={1.5} speed={0.22} opacity={0.55} color="#73e8f3"/>
       </Suspense>
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={!reduce} autoRotateSpeed={0.25}/>
     </Canvas>
@@ -92,11 +92,11 @@ function App() {
     <div className="noise"/>
     <header className="topbar">
       <a className="brand" href="#home" onClick={close}><span className="brand-mark" aria-hidden="true">S<span>.</span></span><span className="brand-name">Shivam Singh</span></a>
-      <nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
+      <nav id="primary-navigation" className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
         {[["Services","#services"],["Work","#projects"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>
       <a className="nav-cta" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={14}/></a>
-      <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
+      <button className="menu-toggle" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
     </header>
 
     <main>
