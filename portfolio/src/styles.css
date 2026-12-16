@@ -242,3 +242,32 @@ h2 {
   .ticker-track { animation: none; }
   .service-card, .button-primary, .button-quiet { transition: none; }
 }
+
+
+/* Mobile hero refinement: tighter composition and clearer model annotations. */
+@media (max-width: 800px) {
+  .hero { row-gap: 0; }
+  .hero-visual { position: relative; overflow: visible; }
+  .visual-label { font-size: 8px; letter-spacing: 1.1px; color: #91a6ba; }
+  .visual-coordinates { color: #a9bacb; font-size: 8px; letter-spacing: 1.1px; }
+  .orbit-tag { min-height: 48px; padding: 0 14px; font-size: 10px; letter-spacing: 1.2px; }
+}
+@media (max-width: 520px) {
+  .hero { padding-top: 24px; }
+  .hero-visual { min-height: 270px; height: 270px; margin-bottom: 0; }
+  .scene { height: 270px; }
+  .visual-label { top: 8px; left: 0; right: 0; }
+  .visual-coordinates { right: 5px; bottom: 12px; font-size: 7px; opacity: .9; }
+  .orbit-tag { min-height: 42px; padding: 0 10px; font-size: 9px; letter-spacing: .8px; gap: 7px; }
+  .tag-one { top: 34%; right: 0; }
+  .tag-two { bottom: 20%; left: 0; }
+  .hero-copy h1 { margin-top: 26px; line-height: 1.02; }
+  .hero-meta { margin-top: 26px; }
+}
+@media (max-width: 380px) {
+  .hero-visual { min-height: 250px; height: 250px; }
+  .scene { height: 250px; }
+  .visual-label { font-size: 7px; }
+  .orbit-tag { min-height: 38px; font-size: 8px; }
+  .visual-coordinates { display: none; }
+}
