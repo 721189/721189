@@ -74,7 +74,7 @@ function HeroScene() {
       <ambientLight intensity={0.6}/>
       <Suspense fallback={null}>
         <Float speed={reduce?0:1.1} rotationIntensity={0.12} floatIntensity={0.25}><NetworkCore/></Float>
-        <Sparkles count={60} scale={7} size={1.5} speed={0.22} opacity={0.55} color="#73e8f3"/>
+        <Sparkles count={reduce?0:60} scale={7} size={1.5} speed={0.22} opacity={0.55} color="#73e8f3"/>
       </Suspense>
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={!reduce} autoRotateSpeed={0.25}/>
     </Canvas>
@@ -96,20 +96,20 @@ function App() {
         {[["Services","#services"],["Work","#projects"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>
       <a className="nav-cta" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={14}/></a>
-      <button className="menu-toggle" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
+      <button className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
     </header>
 
     <main>
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
-          <motion.div initial="hidden" animate="show" variants={reveal} className="eyebrow"><span className="pulse-dot"/> REMOTE ENGINEERING SUPPORT <span className="eyebrow-line"/></motion.div>
-          <motion.h1 initial="hidden" animate="show" variants={{hidden:{opacity:0,y:35},show:{opacity:1,y:0,transition:{duration:0.8,delay:0.08}}}}>
+          <motion.div initial={reduce?false:"hidden"} animate="show" variants={reveal} className="eyebrow"><span className="pulse-dot"/> REMOTE ENGINEERING SUPPORT <span className="eyebrow-line"/></motion.div>
+          <motion.h1 initial={reduce?false:"hidden"} animate="show" variants={{hidden:{opacity:0,y:35},show:{opacity:1,y:0,transition:{duration:reduce?0:0.8,delay:reduce?0:0.08}}}}>
             AI-powered<br/>products and<br/><em>reliable systems</em><span className="period">.</span>
           </motion.h1>
-          <motion.p className="hero-description" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:0.28,duration:0.7}}>
+          <motion.p className="hero-description" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:reduce?0:0.28,duration:reduce?0:0.7}}>
             I build practical digital products for two kinds of clients: software teams that need dependable engineering capacity, and businesses that need a stronger website, workflow or internal tool.
           </motion.p>
-          <motion.div className="hero-actions" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.5}}>
+          <motion.div className="hero-actions" initial={reduce?false:{opacity:0}} animate={{opacity:1}} transition={{delay:reduce?0:0.5,duration:reduce?0:0.35}}>
             <a className="button-primary" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={16}/></a>
             <a className="button-quiet" href="#projects"><Code2 size={16}/> VIEW ENGINEERING WORK</a>
           </motion.div>
