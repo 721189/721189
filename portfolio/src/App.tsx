@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, Github, Cpu, Orbit, Menu, X, Activity,
   Layers3, Radio, Globe2, Workflow, Database, ShieldCheck, Code2,
-  MessageSquare, CheckCircle2
+  MessageSquare, CheckCircle2, Mail
 } from "lucide-react";
 import * as THREE from "three";
 import "./business.css";
@@ -208,7 +208,8 @@ function App() {
         <p className="eyebrow">NEED AN EXTRA ENGINEERING HAND?</p>
         <h2>Let’s move your<br/><em>next deliverable.</em></h2>
         <p className="contact-copy">Whether you’re an agency with a development backlog or a business owner planning a website or workflow tool, share the goal, timeline and any existing materials. I’ll review the requirements and reply with a realistic scope and next step.</p>
-        <div className="contact-actions"><a className="button-primary" href={contactUrl} target="_blank" rel="noreferrer">MESSAGE ON LINKEDIN <ArrowUpRight size={16}/></a><a className="button-quiet" href="https://github.com/721189" target="_blank" rel="noreferrer"><Github size={16}/> REVIEW GITHUB</a></div>
+        <div className="contact-actions"><a className="button-primary" href="mailto:shivamsingh.tech3@gmail.com?subject=Project%20Enquiry">EMAIL ME <Mail size={16}/></a><a className="button-quiet" href={contactUrl} target="_blank" rel="noreferrer">MESSAGE ON LINKEDIN <ArrowUpRight size={16}/></a><a className="button-quiet" href="https://github.com/721189" target="_blank" rel="noreferrer"><Github size={16}/> REVIEW GITHUB</a></div>
+        <p className="contact-note">Email: <a href="mailto:shivamsingh.tech3@gmail.com">shivamsingh.tech3@gmail.com</a></p>
         <p className="contact-note">For agencies and product teams: scoped engineering support. For businesses: websites, landing pages and focused internal tools. No inflated promises — scope, timeline and deliverables are agreed before work begins.</p>
       </div></section>
     </main>
