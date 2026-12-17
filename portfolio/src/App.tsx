@@ -61,7 +61,7 @@ function App() {
     <header className="topbar">
       <a className="brand" href="#home" onClick={close}><span className="brand-mark" aria-hidden="true">S<span>.</span></span><span className="brand-name">Shivam Singh</span></a>
       <nav id="primary-navigation" className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
-        { [["Services","#services"],["Work","#projects"],["Recognition","#achievements"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
+        { [["Services","#services"],["Work","#projects"],["Case study","#synapse-case-study"],["Recognition","#achievements"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>
       <a className="nav-cta" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={14}/></a>
       <button id="menu-toggle" type="button" className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
@@ -139,6 +139,50 @@ function App() {
           <div className="project-side"><span className="project-status">{project.status}</span><span className="project-arrow" aria-label={"View "+project.name+" repository"}><ArrowUpRight size={19}/></span></div>
         </motion.a>)}</div>
         <div className="project-footnote"><span>01 / CODE & IMPLEMENTATION</span><a href="https://pypi.org/project/synapse-memory-engine/" target="_blank" rel="noreferrer">SYNAPSE MEMORY PYPI PACKAGE <ArrowUpRight size={14}/></a></div>
+        <article className="case-study" id="synapse-case-study">
+          <div className="case-study-header">
+            <div>
+              <p className="eyebrow">FEATURED CASE STUDY / 01</p>
+              <h3>Giving AI applications <em>a memory layer.</em></h3>
+            </div>
+            <span className="case-study-status">OPEN-SOURCE · PYPI v1.5.2</span>
+          </div>
+          <div className="case-study-grid">
+            <div className="case-study-story">
+              <div className="case-study-block">
+                <span className="case-study-label">THE PROBLEM</span>
+                <p>LLM requests are stateless. Product teams that need continuity have to build their own memory pipeline, decide what context is relevant, fit it into a limited token window, and keep data separated across users or tenants.</p>
+              </div>
+              <div className="case-study-block">
+                <span className="case-study-label">THE ENGINEERING APPROACH</span>
+                <p>I built Synapse Memory as a self-hostable memory service with a Python SDK and FastAPI engine, a Node gateway and React dashboard, plus PostgreSQL/pgvector storage for production-shaped deployments.</p>
+                <ul>
+                  <li><strong>Hybrid retrieval:</strong> PostgreSQL full-text/BM25 and pgvector HNSW results fused with Reciprocal Rank Fusion.</li>
+                  <li><strong>Context selection:</strong> 0/1 Knapsack dynamic programming packs relevant memories within a token budget, with a bounded greedy fallback.</li>
+                  <li><strong>Memory lifecycle:</strong> temporal decay, feedback-adjusted confidence and two-stage duplicate detection.</li>
+                  <li><strong>Tenant boundaries:</strong> PostgreSQL row-level security plus explicit tenant predicates and scoped API keys.</li>
+                  <li><strong>Operational controls:</strong> health/readiness probes, Prometheus metrics, rate limiting, migrations and backup/recovery guidance.</li>
+                </ul>
+              </div>
+              <div className="case-study-block case-study-caveat">
+                <span className="case-study-label">SECURITY & DEPLOYMENT BOUNDARIES</span>
+                <p>Encrypted memory content has a plaintext search projection to support lexical retrieval; database and backup access controls remain important. The repository also identifies workload-specific production validation, independent security review and customer usage as outstanding. This is an actively developed open-source project, not a claim of independently certified production readiness.</p>
+              </div>
+            </div>
+            <aside className="case-study-aside">
+              <div className="case-study-fact"><span>CORE STACK</span><strong>Python · FastAPI · PostgreSQL · pgvector</strong></div>
+              <div className="case-study-fact"><span>INTEGRATION SURFACES</span><strong>Python SDK · HTTP API · LangChain · LlamaIndex · MCP</strong></div>
+              <div className="case-study-fact"><span>RELEASE EVIDENCE</span><strong>PyPI v1.5.2 · 7 Dec 2026</strong></div>
+              <div className="case-study-fact"><span>REGISTRY ID</span><strong>io.github.721189/synapse-memory</strong></div>
+              <div className="case-study-links">
+                <a href="https://github.com/721189/Synapse-Memory" target="_blank" rel="noreferrer">INSPECT SOURCE <ArrowUpRight size={14}/></a>
+                <a href="https://pypi.org/project/synapse-memory-engine/" target="_blank" rel="noreferrer">PYPI PACKAGE <ArrowUpRight size={14}/></a>
+                <a href="https://github.com/721189/Synapse-Memory/blob/main/docs/quickstart.md" target="_blank" rel="noreferrer">QUICKSTART & DOCS <ArrowUpRight size={14}/></a>
+                <a href="https://mcprush.com/721189/synapse-memory-mcp" target="_blank" rel="noreferrer">MCPRUSH LISTING <ArrowUpRight size={14}/></a>
+              </div>
+            </aside>
+          </div>
+        </article>
       </section>
 
       <section className="section-wrap achievements-section" id="achievements">
