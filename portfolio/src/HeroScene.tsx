@@ -1,115 +1,28 @@
-import React, { useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useReducedMotion } from "framer-motion";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-
-function CameraControls() {
-  const { camera, gl } = useThree();
-  const controls = useMemo(() => new OrbitControls(camera, gl.domElement), [camera, gl]);
-  useEffect(() => {
-    controls.enableZoom = false;
-    controls.enablePan = false;
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.04;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.25;
-    return () => controls.dispose();
-  }, [controls]);
-  useFrame(() => controls.update());
-  return null;
-}
-
-function NetworkCore({ reduced }: { reduced: boolean }) {
-  const group = useRef<THREE.Group>(null);
-  const geometry = useMemo(() => {
-    const points: THREE.Vector3[] = [];
-    for (let i = 0; i < 34; i++) {
-      const phi = Math.acos(-1 + (2 * i) / 34);
-      const theta = Math.sqrt(34 * Math.PI) * phi;
-      points.push(new THREE.Vector3(
-        1.72 * Math.cos(theta) * Math.sin(phi),
-        1.72 * Math.sin(theta) * Math.sin(phi),
-        1.72 * Math.cos(phi)
-      ));
-    }
-    const nodePositions = new Float32Array(points.flatMap(point => point.toArray()));
-    const edges: number[] = [];
-    points.forEach((point, index) => points.slice(index + 1).forEach(next => {
-      if (point.distanceTo(next) < 0.95) edges.push(...point.toArray(), ...next.toArray());
-    }));
-    const edgeGeometry = new THREE.BufferGeometry();
-    edgeGeometry.setAttribute("position", new THREE.Float32BufferAttribute(edges, 3));
-    const nodeGeometry = new THREE.BufferGeometry();
-    nodeGeometry.setAttribute("position", new THREE.BufferAttribute(nodePositions, 3));
-    return { edgeGeometry, nodeGeometry };
-  }, []);
-
-  useEffect(() => () => {
-    geometry.edgeGeometry.dispose();
-    geometry.nodeGeometry.dispose();
-  }, [geometry]);
-
-  useFrame((state, delta) => {
-    if (!group.current || reduced) return;
-    group.current.rotation.y += delta * 0.075;
-    group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.15) * 0.12;
-  });
-
-  return <group ref={group}>
-    <mesh>
-      <icosahedronGeometry args={[1.65, 2]} />
-      <meshBasicMaterial color="#07131e" wireframe transparent opacity={0.12} />
-    </mesh>
-    <lineSegments geometry={geometry.edgeGeometry}>
-      <lineBasicMaterial color="#42d9ef" transparent opacity={0.28} />
-    </lineSegments>
-    <points geometry={geometry.nodeGeometry}>
-      <pointsMaterial color="#75e8f4" size={0.075} sizeAttenuation transparent opacity={0.95} />
-    </points>
-    <mesh>
-      <sphereGeometry args={[0.42, 24, 24]} />
-      <meshBasicMaterial color="#0b2635" transparent opacity={0.8} />
-    </mesh>
-    <mesh>
-      <sphereGeometry args={[0.46, 24, 24]} />
-      <meshBasicMaterial color="#5ee7f4" wireframe transparent opacity={0.34} />
-    </mesh>
-  </group>;
-}
-
-function AmbientParticles({ reduced }: { reduced: boolean }) {
-  const geometry = useMemo(() => {
-    const positions: number[] = [];
-    for (let i = 0; i < 60; i++) {
-      const y = 1 - (i / 59) * 2;
-      const radius = Math.sqrt(1 - y * y);
-      const angle = Math.PI * (3 - Math.sqrt(5)) * i;
-      positions.push(
-        3.6 * Math.cos(angle) * radius,
-        3.6 * y,
-        3.6 * Math.sin(angle) * radius
-      );
-    }
-    const result = new THREE.BufferGeometry();
-    result.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    return result;
-  }, []);
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  return <points geometry={geometry}>
-    <pointsMaterial color="#73e8f3" size={0.035} transparent opacity={reduced ? 0.22 : 0.55} sizeAttenuation />
-  </points>;
-}
-
 export default function HeroScene() {
-  const reduced = useReducedMotion();
-  return <div className="scene">
-    <Canvas camera={{ position: [0, 0, 6.5], fov: 42 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
-      <ambientLight intensity={0.6} />
-      <NetworkCore reduced={Boolean(reduced)} />
-      <AmbientParticles reduced={Boolean(reduced)} />
-      <CameraControls />
-    </Canvas>
-    <div className="scene-glow" />
+  return <div className="scene hero-scene" role="img" aria-label="Animated abstract network model representing connected engineering systems">
+    <svg className="hero-scene-art" viewBox="0 0 560 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="coreFill"><stop stopColor="#183e55"/><stop offset=".72" stopColor="#0b1b2b"/><stop offset="1" stopColor="#07111d"/></radialGradient>
+        <linearGradient id="ringStroke" x1="60" y1="80" x2="500" y2="420"><stop stopColor="#63e6f2" stopOpacity=".08"/><stop offset=".52" stopColor="#63e6f2" stopOpacity=".62"/><stop offset="1" stopColor="#a78bfa" stopOpacity=".18"/></linearGradient>
+        <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <circle cx="280" cy="250" r="178" stroke="url(#ringStroke)" strokeWidth="1.2" strokeDasharray="3 9" className="hero-orbit orbit-a"/>
+      <ellipse cx="280" cy="250" rx="218" ry="92" transform="rotate(-31 280 250)" stroke="#63e6f2" strokeOpacity=".28" strokeWidth="1" className="hero-orbit orbit-b"/>
+      <ellipse cx="280" cy="250" rx="218" ry="92" transform="rotate(48 280 250)" stroke="#a78bfa" strokeOpacity=".25" strokeWidth="1" className="hero-orbit orbit-c"/>
+      <g className="hero-network">
+        <path d="M280 250 174 143 116 220 185 333 280 250 392 146 454 236 376 350 280 250 280 82 280 418M174 143 280 82 392 146M116 220 280 250 454 236M185 333 280 418 376 350M174 143 185 333M392 146 376 350M116 220 174 143M454 236 392 146" stroke="#63e6f2" strokeOpacity=".35" strokeWidth="1.2"/>
+        <path d="M174 143 280 250 392 146M185 333 280 250 376 350" stroke="#a78bfa" strokeOpacity=".3" strokeWidth="1.2"/>
+        {[[280,82],[174,143],[116,220],[185,333],[280,418],[376,350],[454,236],[392,146]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="8" fill="#63e6f2" opacity=".12" filter="url(#softGlow)"/><circle cx={x} cy={y} r={i%2===0?3.8:2.8} fill={i%3===0?"#b9a7ff":"#75e8f4"}/></g>)}
+      </g>
+      <circle cx="280" cy="250" r="82" fill="#63e6f2" opacity=".08" filter="url(#softGlow)"/>
+      <circle cx="280" cy="250" r="58" fill="url(#coreFill)" stroke="#63e6f2" strokeOpacity=".55" strokeWidth="1.4"/>
+      <circle cx="280" cy="250" r="43" stroke="#63e6f2" strokeOpacity=".28" strokeDasharray="2 6" className="hero-core-ring"/>
+      <path d="M280 212 313 231V269L280 288 247 269V231L280 212Z" stroke="#8beaf2" strokeOpacity=".8" strokeWidth="1.4" fill="#0c2637"/>
+      <path d="M280 212V250L313 269M280 250 247 269M280 250 313 231" stroke="#8beaf2" strokeOpacity=".62" strokeWidth="1.2"/>
+      <circle cx="280" cy="250" r="5" fill="#a9f3f5"/>
+      <circle cx="280" cy="250" r="3" fill="#fff"/>
+      <circle cx="103" cy="122" r="2.5" fill="#a78bfa"/><circle cx="451" cy="112" r="2" fill="#63e6f2"/><circle cx="478" cy="333" r="2.5" fill="#a78bfa"/><circle cx="93" cy="360" r="2" fill="#63e6f2"/>
+    </svg>
+    <div className="scene-glow"/>
   </div>;
 }
