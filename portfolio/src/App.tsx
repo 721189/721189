@@ -1,14 +1,13 @@
-import React, { Suspense, useMemo, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Line, OrbitControls, Sparkles } from "@react-three/drei";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, Github, Cpu, Orbit, Menu, X, Activity,
   Layers3, Radio, Globe2, Workflow, Database, ShieldCheck, Code2,
-  MessageSquare, CheckCircle2, Mail
+  MessageSquare, CheckCircle2, Mail, Award
 } from "lucide-react";
-import * as THREE from "three";
 import "./business.css";
+
+const HeroScene = lazy(() => import("./HeroScene"));
 
 const projects = [
   { n:"01", name:"Synapse Memory", type:"AI INFRASTRUCTURE", desc:"Open-source memory infrastructure for AI applications, combining hybrid retrieval, token-aware context selection, tenant isolation and developer observability.", stack:["Python","FastAPI","PostgreSQL","pgvector"], url:"https://github.com/721189/Synapse-Memory", accent:"cyan", status:"OPEN SOURCE" },
@@ -34,56 +33,25 @@ const workflow = [
   ["04","Handoff cleanly","Deliver code, setup notes and known limitations so the team can maintain the result."]
 ];
 
-function NetworkCore() {
-  const points = useMemo(() => {
-    const result: THREE.Vector3[] = [];
-    for (let i=0;i<34;i++) {
-      const phi=Math.acos(-1+(2*i)/34);
-      const theta=Math.sqrt(34*Math.PI)*phi;
-      result.push(new THREE.Vector3(1.72*Math.cos(theta)*Math.sin(phi),1.72*Math.sin(theta)*Math.sin(phi),1.72*Math.cos(phi)));
-    }
-    return result;
-  },[]);
-  const ref = React.useRef<THREE.Group>(null);
-  useFrame((state,delta) => {
-    if(ref.current) {
-      ref.current.rotation.y += delta*0.075;
-      ref.current.rotation.x = Math.sin(state.clock.elapsedTime*0.15)*0.12;
-    }
-  });
-  const links = useMemo(() => {
-    const result: [THREE.Vector3,THREE.Vector3][] = [];
-    points.forEach((point,index)=>points.slice(index+1).forEach(next=>{
-      if(point.distanceTo(next)<0.95) result.push([point,next]);
-    }));
-    return result;
-  },[points]);
-  return <group ref={ref}>
-    <mesh><icosahedronGeometry args={[1.65,2]}/><meshBasicMaterial color="#07131e" wireframe transparent opacity={0.12}/></mesh>
-    {links.map((link,index)=><Line key={index} points={link} color="#42d9ef" transparent opacity={0.22} lineWidth={0.7}/>)}
-    {points.map((point,index)=><mesh key={index} position={point.toArray()}><sphereGeometry args={[index%5===0?0.045:0.022,12,12]}/><meshBasicMaterial color={index%5===0?"#a78bfa":"#6de8f4"}/></mesh>)}
-    <mesh><sphereGeometry args={[0.42,32,32]}/><meshBasicMaterial color="#0b2635" transparent opacity={0.8}/></mesh>
-    <mesh><sphereGeometry args={[0.46,32,32]}/><meshBasicMaterial color="#5ee7f4" wireframe transparent opacity={0.34}/></mesh>
-  </group>;
-}
-
-function HeroScene() {
-  const reduce=useReducedMotion();
-  return <div className="scene">
-    <Canvas camera={{position:[0,0,6.5],fov:42}} dpr={[1,1.6]} gl={{alpha:true,antialias:true}}>
-      <ambientLight intensity={0.6}/>
-      <Suspense fallback={null}>
-        <Float speed={reduce?0:1.1} rotationIntensity={0.12} floatIntensity={0.25}><NetworkCore/></Float>
-        <Sparkles count={90} scale={7} size={1.5} speed={0.22} opacity={0.55} color="#73e8f3"/>
-      </Suspense>
-      <OrbitControls enableZoom={false} enablePan={false} autoRotate={!reduce} autoRotateSpeed={0.25}/>
-    </Canvas>
-    <div className="scene-glow"/>
-  </div>;
-}
-
 function App() {
   const [menu,setMenu]=useState(false);
+  const [heroReady,setHeroReady]=useState(false);
+  useEffect(()=>{
+    const timer=window.setTimeout(()=>setHeroReady(true),180);
+    return ()=>window.clearTimeout(timer);
+  },[]);
+  useEffect(()=>{
+    if(!menu) return;
+    document.querySelector<HTMLAnchorElement>("#primary-navigation a")?.focus();
+    const handleKeyDown=(event:KeyboardEvent)=>{
+      if(event.key==="Escape"){
+        setMenu(false);
+        document.getElementById("menu-toggle")?.focus();
+      }
+    };
+    window.addEventListener("keydown",handleKeyDown);
+    return ()=>window.removeEventListener("keydown",handleKeyDown);
+  },[menu]);
   const reduce=useReducedMotion();
   const reveal={hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:0.65}}};
   const close=()=>setMenu(false);
@@ -92,32 +60,32 @@ function App() {
     <div className="noise"/>
     <header className="topbar">
       <a className="brand" href="#home" onClick={close}><span className="brand-mark" aria-hidden="true">S<span>.</span></span><span className="brand-name">Shivam Singh</span></a>
-      <nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
-        {[["Services","#services"],["Work","#projects"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
+      <nav id="primary-navigation" className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
+        { [["Services","#services"],["Work","#projects"],["Synapse","#synapse-case-study"],["Swarm research","#swarm-research"],["Recognition","#achievements"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>
       <a className="nav-cta" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={14}/></a>
-      <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
+      <button id="menu-toggle" type="button" className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
     </header>
 
     <main>
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
-          <motion.div initial="hidden" animate="show" variants={reveal} className="eyebrow"><span className="pulse-dot"/> REMOTE ENGINEERING SUPPORT <span className="eyebrow-line"/></motion.div>
-          <motion.h1 initial="hidden" animate="show" variants={{hidden:{opacity:0,y:35},show:{opacity:1,y:0,transition:{duration:0.8,delay:0.08}}}}>
+          <motion.div initial={reduce?false:"hidden"} animate="show" variants={reveal} className="eyebrow"><span className="pulse-dot"/> REMOTE ENGINEERING SUPPORT <span className="eyebrow-line"/></motion.div>
+          <motion.h1 initial={reduce?false:"hidden"} animate="show" variants={{hidden:{opacity:0,y:35},show:{opacity:1,y:0,transition:{duration:reduce?0:0.8,delay:reduce?0:0.08}}}}>
             AI-powered<br/>products and<br/><em>reliable systems</em><span className="period">.</span>
           </motion.h1>
-          <motion.p className="hero-description" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:0.28,duration:0.7}}>
+          <motion.p className="hero-description" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:reduce?0:0.28,duration:reduce?0:0.7}}>
             I build practical digital products for two kinds of clients: software teams that need dependable engineering capacity, and businesses that need a stronger website, workflow or internal tool.
           </motion.p>
-          <motion.div className="hero-actions" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.5}}>
+          <motion.div className="hero-actions" initial={reduce?false:{opacity:0}} animate={{opacity:1}} transition={{delay:reduce?0:0.5,duration:reduce?0:0.35}}>
             <a className="button-primary" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={16}/></a>
             <a className="button-quiet" href="#projects"><Code2 size={16}/> VIEW ENGINEERING WORK</a>
           </motion.div>
           <div className="hero-meta"><span><span className="tiny-dot"/> IIT MADRAS · BS DATA SCIENCE</span><span>REMOTE · INDIA</span></div>
         </div>
         <div className="hero-visual">
-          <div className="visual-label top"><span>FIG 01 / SYSTEM CORE</span><span>INTERACTIVE MODEL</span></div>
-          <HeroScene/>
+          <div className="visual-label top"><span>FIG 01 / SYSTEM CORE</span><span>ANIMATED MODEL</span></div>
+          {heroReady ? <Suspense fallback={<div className="scene scene-fallback" aria-label="Loading animated system model" />}><HeroScene/></Suspense> : <div className="scene scene-fallback" aria-label="Animated system model loading" />}
           <div className="visual-coordinates">AI ENGINEERING / 001<br/>FULL-STACK SYSTEMS</div>
           <div className="orbit-tag tag-one"><Cpu size={13}/> AI SYSTEMS</div>
           <div className="orbit-tag tag-two"><Orbit size={13}/> PRODUCT ENGINEERING</div>
@@ -171,17 +139,151 @@ function App() {
           <div className="project-side"><span className="project-status">{project.status}</span><span className="project-arrow" aria-label={"View "+project.name+" repository"}><ArrowUpRight size={19}/></span></div>
         </motion.a>)}</div>
         <div className="project-footnote"><span>01 / CODE & IMPLEMENTATION</span><a href="https://pypi.org/project/synapse-memory-engine/" target="_blank" rel="noreferrer">SYNAPSE MEMORY PYPI PACKAGE <ArrowUpRight size={14}/></a></div>
+        <article className="case-study" id="synapse-case-study">
+          <div className="case-study-header">
+            <div>
+              <p className="eyebrow">FEATURED CASE STUDY / 01</p>
+              <h3>Giving AI applications <em>a memory layer.</em></h3>
+            </div>
+            <span className="case-study-status">OPEN-SOURCE · PYPI v1.5.2</span>
+          </div>
+          <div className="case-study-grid">
+            <div className="case-study-story">
+              <div className="case-study-block">
+                <span className="case-study-label">THE PROBLEM</span>
+                <p>LLM requests are stateless. Product teams that need continuity have to build their own memory pipeline, decide what context is relevant, fit it into a limited token window, and keep data separated across users or tenants.</p>
+              </div>
+              <div className="case-study-block">
+                <span className="case-study-label">THE ENGINEERING APPROACH</span>
+                <p>I built Synapse Memory as a self-hostable memory service with a Python SDK and FastAPI engine, a Node gateway and React dashboard, plus PostgreSQL/pgvector storage for production-shaped deployments.</p>
+                <ul>
+                  <li><strong>Hybrid retrieval:</strong> PostgreSQL full-text/BM25 and pgvector HNSW results fused with Reciprocal Rank Fusion.</li>
+                  <li><strong>Context selection:</strong> 0/1 Knapsack dynamic programming packs relevant memories within a token budget, with a bounded greedy fallback.</li>
+                  <li><strong>Memory lifecycle:</strong> temporal decay, feedback-adjusted confidence and two-stage duplicate detection.</li>
+                  <li><strong>Tenant boundaries:</strong> PostgreSQL row-level security plus explicit tenant predicates and scoped API keys.</li>
+                  <li><strong>Operational controls:</strong> health/readiness probes, Prometheus metrics, rate limiting, migrations and backup/recovery guidance.</li>
+                </ul>
+              </div>
+              <div className="case-study-block case-study-caveat">
+                <span className="case-study-label">SECURITY & DEPLOYMENT BOUNDARIES</span>
+                <p>Encrypted memory content has a plaintext search projection to support lexical retrieval; database and backup access controls remain important. The repository also identifies workload-specific production validation, independent security review and customer usage as outstanding. This is an actively developed open-source project, not a claim of independently certified production readiness.</p>
+              </div>
+            </div>
+            <aside className="case-study-aside">
+              <div className="case-study-fact"><span>CORE STACK</span><strong>Python · FastAPI · PostgreSQL · pgvector</strong></div>
+              <div className="case-study-fact"><span>INTEGRATION SURFACES</span><strong>Python SDK · HTTP API · LangChain · LlamaIndex · MCP</strong></div>
+              <div className="case-study-fact"><span>RELEASE EVIDENCE</span><strong>PyPI v1.5.2 · 7 Dec 2026</strong></div>
+              <div className="case-study-fact"><span>REGISTRY ID</span><strong>io.github.721189/synapse-memory</strong></div>
+              <div className="case-study-links">
+                <a href="https://github.com/721189/Synapse-Memory" target="_blank" rel="noreferrer">INSPECT SOURCE <ArrowUpRight size={14}/></a>
+                <a href="https://pypi.org/project/synapse-memory-engine/" target="_blank" rel="noreferrer">PYPI PACKAGE <ArrowUpRight size={14}/></a>
+                <a href="https://github.com/721189/Synapse-Memory/blob/main/docs/quickstart.md" target="_blank" rel="noreferrer">QUICKSTART & DOCS <ArrowUpRight size={14}/></a>
+                <a href="https://mcprush.com/721189/synapse-memory-mcp" target="_blank" rel="noreferrer">MCPRUSH LISTING <ArrowUpRight size={14}/></a>
+              </div>
+            </aside>
+          </div>
+        </article>
+        <article className="case-study swarm-case-study" id="swarm-research">
+          <div className="case-study-header">
+            <div>
+              <p className="eyebrow">FEATURED RESEARCH / 02 · TWO RELATED TRACKS</p>
+              <h3>Building <em>resilient intelligence</em> for robot swarms.</h3>
+            </div>
+            <span className="case-study-status">MULTI-AGENT SYSTEMS · SIMULATION RESEARCH</span>
+          </div>
+          <div className="swarm-research-intro">
+            <p>Two complementary research efforts explore a shared challenge: how decentralized robot teams coordinate when communication is constrained, agents fail, or participants behave adversarially. They are separate implementations and research tracks—not one merged codebase or a single combined experiment.</p>
+          </div>
+          <div className="swarm-track-grid">
+            <section className="swarm-track">
+              <div className="swarm-track-top"><span>TRACK A / SWARMOS</span><span className="swarm-track-tag">PUBLIC RESEARCH FRAMEWORK</span></div>
+              <h4>Physically grounded resilience against anomalous agents.</h4>
+              <p className="swarm-track-question">Research question</p>
+              <p>Can a decentralized task-allocation system detect coordination messages that violate known physical or mission constraints, and recover tasks when a node is quarantined or disappears?</p>
+              <p className="swarm-track-question">Engineering approach</p>
+              <ul>
+                <li>CBBA-based decentralized task allocation with anomaly-aware bid and telemetry checks.</li>
+                <li>A fail-closed safety compiler for mission-manifest bounds and numerical validation.</li>
+                <li>Heartbeat-based recovery and task re-auction after agent failure or quarantine.</li>
+                <li>Injected packet loss, node failures and adversarial bidding scenarios, with baseline and ablation tooling.</li>
+              </ul>
+              <div className="swarm-track-links">
+                <a href="https://github.com/721189/SWARMOS" target="_blank" rel="noreferrer">SOURCE REPOSITORY <ArrowUpRight size={14}/></a>
+                <a href="https://github.com/721189/SWARMOS/blob/main/MANUSCRIPT.md" target="_blank" rel="noreferrer">RESEARCH MANUSCRIPT <ArrowUpRight size={14}/></a>
+                <a href="https://github.com/721189/SWARMOS/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noreferrer">THREAT MODEL <ArrowUpRight size={14}/></a>
+              </div>
+            </section>
+            <section className="swarm-track">
+              <div className="swarm-track-top"><span>TRACK B / TDMA-CBAA</span><span className="swarm-track-tag">COMPANION SIMULATION</span></div>
+              <h4>Consensus under scheduled, lossy communication.</h4>
+              <p className="swarm-track-question">Research question</p>
+              <p>What happens to decentralized task allocation when robots share a slotted radio channel, packets can be lost, and agents discard stale beliefs?</p>
+              <p className="swarm-track-question">Engineering approach</p>
+              <ul>
+                <li>Event-driven TDMA scheduling with configurable slot duration and two-stage packet loss.</li>
+                <li>Time-stamped belief ledgers with expiry, plus a dynamic TDMA scheduling extension.</li>
+                <li>Single-task CBAA allocation, drone-silence detection and task recovery.</li>
+                <li>Reproducible benchmark and analysis pipeline, with a Streamlit simulation interface.</li>
+              </ul>
+              <div className="swarm-track-links">
+                <a href="https://swarm-robotics.streamlit.app/" target="_blank" rel="noreferrer">OPEN LIVE SIMULATION <ArrowUpRight size={14}/></a>
+              </div>
+            </section>
+          </div>
+          <div className="swarm-research-boundary">
+            <span>RESEARCH SCOPE & LIMITATIONS</span>
+            <p>Both tracks are simulation and analytical research. The SWARMOS manuscript explicitly treats physical multi-UAV flight tests as future work; the TDMA-CBAA paper describes its radio layer as a communication abstraction rather than a physical-channel model. The manuscripts are research drafts, not claims of peer-reviewed publication or field-proven deployment. Numerical benchmark claims are intentionally omitted here until the experiment specifications, generated reports and manuscript tables are reconciled.</p>
+          </div>
+          <div className="swarm-research-footer">
+            <span>SHARED THEMES / DECENTRALIZATION · COMMUNICATION RESILIENCE · TASK RECOVERY · REPRODUCIBLE SIMULATION</span>
+          </div>
+        </article>
+      </section>
+
+      <section className="section-wrap achievements-section" id="achievements">
+        <div className="section-kicker"><span>04 / ECOSYSTEM RECOGNITION</span><span>VERIFIABLE MILESTONES</span></div>
+        <div className="section-heading"><h2>Built in public.<br/><em>Recognised in the ecosystem.</em></h2><p>Independent marketplace discovery, an official registry release and contributor recognition — with links to the original sources.</p></div>
+        <div className="achievement-grid">
+          <article className="achievement-card featured">
+            <div className="achievement-top"><span className="achievement-icon"><Award size={19}/></span><span className="achievement-kind">MARKETPLACE LISTING</span><span className="achievement-grade">GRADE A</span></div>
+            <p className="achievement-source">MCPRUSH · INDEPENDENTLY DISCOVERED</p>
+            <h3>Synapse Memory MCP</h3>
+            <p className="achievement-description">MCPRush added the Synapse Memory MCP listing after discovering the published PyPI package. The listing is free and currently unclaimed; publisher ownership has not been claimed.</p>
+            <div className="achievement-stats">
+              <div><strong>97/100</strong><span>TRUST SCORE</span></div>
+              <div><strong>3,318</strong><span>DOWNLOADS SHOWN</span></div>
+              <div><strong>357</strong><span>DOWNLOADS / 30D</span></div>
+            </div>
+            <p className="achievement-footnote">Marketplace snapshot: 12 Dec 2026. Metrics can change; shown as captured.</p>
+            <a className="achievement-link" href="https://mcprush.com/721189/synapse-memory-mcp" target="_blank" rel="noreferrer">VIEW MCPRUSH LISTING <ArrowUpRight size={15}/></a>
+          </article>
+          <article className="achievement-card">
+            <div className="achievement-top"><span className="achievement-icon"><Globe2 size={19}/></span><span className="achievement-kind">OFFICIAL ECOSYSTEM PUBLICATION</span></div>
+            <p className="achievement-source">MODEL CONTEXT PROTOCOL</p>
+            <h3>Published to the official MCP Registry</h3>
+            <p className="achievement-description">Synapse Memory MCP v1.5.2 was published through the repository's release workflow, with package verification and registry publication.</p>
+            <div className="achievement-detail"><strong>v1.5.2</strong><span>7 DEC 2026</span><span>Apache-2.0</span></div>
+            <a className="achievement-link" href="https://github.com/721189/Synapse-Memory" target="_blank" rel="noreferrer">VIEW RELEASE & REPOSITORY <ArrowUpRight size={15}/></a>
+          </article>
+          <article className="achievement-card">
+            <div className="achievement-top"><span className="achievement-icon"><Award size={19}/></span><span className="achievement-kind">CONTRIBUTOR RECOGNITION</span></div>
+            <p className="achievement-source">XERJ CORPUS HUB</p>
+            <h3>Listed as a contributor</h3>
+            <p className="achievement-description">Contributor recognition linked from the Synapse Memory project. See the public contributor profile for the source record.</p>
+            <a className="achievement-link" href="https://hub.xerj.org/contributors/721189" target="_blank" rel="noreferrer">VIEW CONTRIBUTOR PROFILE <ArrowUpRight size={15}/></a>
+          </article>
+        </div>
       </section>
 
       <section className="section-wrap process-section" id="process">
-        <div className="section-kicker"><span>04 / DELIVERY APPROACH</span><span>HOW WORK GETS DONE</span></div>
+        <div className="section-kicker"><span>05 / DELIVERY APPROACH</span><span>HOW WORK GETS DONE</span></div>
         <div className="process-heading"><h2>Clear scope.<br/><em>Clean handoff.</em></h2><p>A straightforward collaboration model that protects the team’s time and keeps progress reviewable.</p></div>
         <div className="process-grid">{workflow.map(([number,title,description])=><article className="process-step" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
         <div className="paid-pilot"><div><MessageSquare size={19}/><strong>Start with a paid, well-defined milestone.</strong></div><p>Share the requirement, current stack, constraints and expected outcome. We can confirm fit and scope before any implementation begins.</p></div>
       </section>
 
       <section className="section-wrap research-section" id="research">
-        <div className="section-kicker"><span>05 / TECHNICAL INTERESTS</span><span>RESEARCH FRONTIER</span></div>
+        <div className="section-kicker"><span>06 / TECHNICAL INTERESTS</span><span>RESEARCH FRONTIER</span></div>
         <div className="research-grid">
           <div><h2>Systems at the<br/><em>edge of autonomy.</em></h2><p className="research-intro">Alongside product engineering, I explore how intelligent systems coordinate, make decisions and remain dependable when the environment is uncertain.</p></div>
           <div className="research-items">{[
@@ -194,7 +296,7 @@ function App() {
       </section>
 
       <section className="section-wrap toolkit-section">
-        <div className="section-kicker"><span>06 / THE TOOLBOX</span><span>TECHNICAL PRACTICE</span></div>
+        <div className="section-kicker"><span>07 / THE TOOLBOX</span><span>TECHNICAL PRACTICE</span></div>
         <div className="toolkit-grid"><h2>Tools are the<br/><em>means, not the goal.</em></h2><div className="tool-groups">
           <div><span>LANGUAGES</span><p>Python <b>/</b> TypeScript <b>/</b> JavaScript <b>/</b> SQL <b>/</b> C++</p></div>
           <div><span>APPLICATIONS</span><p>React <b>/</b> Next.js <b>/</b> FastAPI <b>/</b> Node.js</p></div>
@@ -204,7 +306,7 @@ function App() {
       </section>
 
       <section className="contact-section" id="contact"><div className="contact-orb"/><div className="section-wrap contact-inner">
-        <div className="section-kicker"><span>07 / START A CONVERSATION</span><span>REMOTE COLLABORATION</span></div>
+        <div className="section-kicker"><span>08 / START A CONVERSATION</span><span>REMOTE COLLABORATION</span></div>
         <p className="eyebrow">NEED AN EXTRA ENGINEERING HAND?</p>
         <h2>Let’s move your<br/><em>next deliverable.</em></h2>
         <p className="contact-copy">Whether you’re an agency with a development backlog or a business owner planning a website or workflow tool, share the goal, timeline and any existing materials. I’ll review the requirements and reply with a realistic scope and next step.</p>

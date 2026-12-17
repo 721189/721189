@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shivam-engineering-portfolio.vercel.app/sitemap.xml

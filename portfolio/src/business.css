@@ -8,12 +8,12 @@
 .service-card{position:relative;padding:27px 28px 25px;border:1px solid var(--line);background:linear-gradient(145deg,#101b28b8,#0a111b9c);min-height:245px;display:flex;flex-direction:column}
 .service-card:after{content:"";position:absolute;left:0;top:0;width:40px;height:1px;background:var(--cyan);opacity:.75}
 .service-card-top{display:flex;align-items:center;justify-content:space-between;color:var(--cyan)}
-.service-card-top span,.process-step>span{font:9px 'DM Mono',monospace;letter-spacing:1.2px;color:#708696}
+.service-card-top span,.process-step>span{font:9px 'JetBrains Mono',monospace;letter-spacing:1.2px;color:#708696}
 .service-card h3{font-size:20px;letter-spacing:-.6px;margin:24px 0 10px;font-weight:600}
 .service-card>p{font-size:12px;line-height:1.85;color:#91a2af;margin:0 0 22px;max-width:500px}
 .service-card .chips{margin-top:auto}
 .fit-strip{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:center;margin-top:30px;padding:19px 0;border-block:1px solid var(--line)}
-.fit-strip>span,.project-footnote>span{font:9px 'DM Mono',monospace;letter-spacing:1.2px;color:#6f8493}
+.fit-strip>span,.project-footnote>span{font:9px 'JetBrains Mono',monospace;letter-spacing:1.2px;color:#6f8493}
 .fit-strip p{font-size:11px;line-height:1.8;color:#aab8c3;margin:0}
 .fit-strip b{font-weight:400;color:var(--cyan);padding:0 5px}
 .proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:28px}
@@ -22,7 +22,7 @@
 .proof-grid strong{font-size:13px;font-weight:600;color:#e5edf2}
 .proof-grid small{font-size:10px;line-height:1.7;color:#7f92a0;max-width:190px}
 .project-footnote{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 20px;border-bottom:1px solid var(--line)}
-.project-footnote a{display:inline-flex;align-items:center;gap:9px;font:9px 'DM Mono',monospace;letter-spacing:1px;color:var(--cyan)}
+.project-footnote a{display:inline-flex;align-items:center;gap:9px;font:9px 'JetBrains Mono',monospace;letter-spacing:1px;color:var(--cyan)}
 .process-heading{padding-bottom:48px}
 .process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .process-step{padding:26px 22px 29px 0;border-right:1px solid var(--line);margin-right:22px}
@@ -33,7 +33,7 @@
 .paid-pilot>div{display:flex;align-items:center;gap:12px;color:var(--cyan)}
 .paid-pilot strong{font-size:13px;color:#e3edf2}
 .paid-pilot>p{font-size:11px;line-height:1.8;color:#91a2af;margin:0}
-.contact-note{font:9px 'DM Mono',monospace;letter-spacing:.5px;line-height:1.8;color:#758998;margin-top:25px;max-width:550px}
+.contact-note{font:9px 'JetBrains Mono',monospace;letter-spacing:.5px;line-height:1.8;color:#758998;margin-top:25px;max-width:550px}
 @media(max-width:800px){
  .service-section,.process-section{padding-top:82px;padding-bottom:78px}
  .service-heading,.process-heading{grid-template-columns:1fr;gap:22px;padding:44px 0 30px}
@@ -60,9 +60,60 @@
 /* Personal illustration beside the name in the top-left brand */
 .brand{gap:11px;letter-spacing:0}
 .brand-portrait{display:block;flex:0 0 42px;width:42px;height:42px;padding:2px;object-fit:contain;background:#f7f5f1;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 3px 16px rgba(0,0,0,.22)}
-.brand-name{font:600 12px 'DM Mono',monospace;letter-spacing:1.25px;text-transform:uppercase;color:#eff7fb;white-space:nowrap}
+.brand-name{font:600 12px 'JetBrains Mono',monospace;letter-spacing:1.25px;text-transform:uppercase;color:#eff7fb;white-space:nowrap}
 @media(max-width:430px){
  .brand{gap:8px}
  .brand-portrait{flex-basis:38px;width:38px;height:38px}
  .brand-name{font-size:10px;letter-spacing:.85px}
 }
+
+
+/* Evidence-led featured project case study. */
+.case-study{margin-top:42px;padding:clamp(22px,4vw,42px);border:1px solid rgba(99,230,242,.23);border-radius:8px;background:radial-gradient(ellipse at 90% 0%,rgba(99,230,242,.08),transparent 42%),linear-gradient(145deg,rgba(17,31,49,.96),rgba(9,17,29,.96));scroll-margin-top:100px}
+.case-study-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:26px;border-bottom:1px solid rgba(160,185,211,.14)}
+.case-study-header .eyebrow{margin:0 0 15px;color:#70e3ee}
+.case-study-header h3{max-width:700px;margin:0;color:#f3f6fc;font:600 clamp(29px,4.4vw,48px)/1.08 var(--display);letter-spacing:-.055em}
+.case-study-header h3 em{font-style:normal;color:transparent;background:linear-gradient(105deg,#70eaf3 8%,#a9b9ff 94%);-webkit-background-clip:text;background-clip:text}
+.case-study-status{flex:none;color:#9bb0c2;font:9px var(--mono);letter-spacing:1px}
+.case-study-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.75fr);gap:42px;padding-top:30px}
+.case-study-story{display:flex;flex-direction:column;gap:26px}
+.case-study-block p,.case-study-block li{color:#a5b5c5;font-size:13px;line-height:1.85}
+.case-study-block p{margin:10px 0 0}
+.case-study-block ul{display:grid;gap:9px;margin:13px 0 0;padding-left:19px}
+.case-study-block li::marker{color:#63e6f2}
+.case-study-block li strong{color:#e8f0f8}
+.case-study-label,.case-study-fact>span{color:#72dce8;font:9px var(--mono);letter-spacing:1.15px}
+.case-study-caveat{padding:17px 18px;border:1px solid rgba(167,139,250,.2);border-radius:5px;background:rgba(167,139,250,.045)}
+.case-study-caveat .case-study-label{color:#b7a6fa}
+.case-study-caveat p{font-size:11px}
+.case-study-aside{align-self:start;display:flex;flex-direction:column;border-top:1px solid rgba(160,185,211,.15)}
+.case-study-fact{display:flex;flex-direction:column;gap:8px;padding:17px 0;border-bottom:1px solid rgba(160,185,211,.13)}
+.case-study-fact strong{color:#e5eef7;font:500 12px/1.65 var(--display);overflow-wrap:anywhere}
+.case-study-links{display:flex;flex-direction:column;gap:13px;padding-top:22px}
+.case-study-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#70e3ee;font:600 9px var(--mono);letter-spacing:.9px;text-decoration:none}
+.case-study-links a:hover{color:#c2f8fb}
+@media(max-width:800px){.case-study{margin-top:30px}.case-study-header{align-items:flex-start;flex-direction:column;gap:13px}.case-study-grid{grid-template-columns:1fr;gap:26px;padding-top:24px}.case-study-story{gap:22px}}
+@media(prefers-reduced-motion:reduce){.case-study-links a{transition:none}}
+
+
+/* Unified swarm research case study: two distinct, explicitly scoped tracks. */
+.swarm-research-intro{max-width:900px;padding:23px 0 28px}
+.swarm-research-intro p{margin:0;color:#a9b8c8;font-size:13px;line-height:1.85}
+.swarm-track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.swarm-track{min-width:0;padding:clamp(18px,2.6vw,27px);border:1px solid rgba(130,164,194,.18);border-radius:6px;background:rgba(7,15,27,.48)}
+.swarm-track-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;color:#72dce8;font:9px var(--mono);letter-spacing:1px}
+.swarm-track-tag{color:#a99be9;font-size:8px}
+.swarm-track h4{margin:20px 0 19px;color:#edf3fa;font:600 clamp(20px,2.6vw,27px)/1.2 var(--display);letter-spacing:-.035em}
+.swarm-track p{color:#a7b6c6;font-size:12px;line-height:1.8}
+.swarm-track-question{margin:18px 0 3px!important;color:#72dce8!important;font:9px var(--mono)!important;letter-spacing:1px}
+.swarm-track ul{display:grid;gap:9px;margin:10px 0 0;padding-left:18px}
+.swarm-track li{color:#a7b6c6;font-size:12px;line-height:1.75}
+.swarm-track li::marker{color:#63e6f2}
+.swarm-track-links{display:flex;flex-wrap:wrap;gap:12px 19px;margin-top:23px;padding-top:17px;border-top:1px solid rgba(160,185,211,.13)}
+.swarm-track-links a{display:inline-flex;align-items:center;gap:7px;color:#70e3ee;font:600 9px var(--mono);letter-spacing:.75px;text-decoration:none}
+.swarm-track-links a:hover{color:#d2fbff}
+.swarm-research-boundary{margin-top:17px;padding:18px 20px;border:1px solid rgba(167,139,250,.22);border-radius:5px;background:rgba(167,139,250,.045)}
+.swarm-research-boundary>span{color:#b7a6fa;font:9px var(--mono);letter-spacing:1.1px}
+.swarm-research-boundary p{margin:9px 0 0;color:#a7b4c4;font-size:11px;line-height:1.8}
+.swarm-research-footer{margin-top:21px;color:#8093a8;font:9px var(--mono);letter-spacing:.7px;line-height:1.8}
+@media(max-width:800px){.swarm-track-grid{grid-template-columns:1fr}.swarm-track{padding:20px}.swarm-track-links{flex-direction:column;align-items:flex-start}}
