@@ -61,7 +61,7 @@ function App() {
     <header className="topbar">
       <a className="brand" href="#home" onClick={close}><span className="brand-mark" aria-hidden="true">S<span>.</span></span><span className="brand-name">Shivam Singh</span></a>
       <nav id="primary-navigation" className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
-        { [["Services","#services"],["Work","#projects"],["Case study","#synapse-case-study"],["Recognition","#achievements"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
+        { [["Services","#services"],["Work","#projects"],["Synapse","#synapse-case-study"],["Swarm research","#swarm-research"],["Recognition","#achievements"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>
       <a className="nav-cta" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={14}/></a>
       <button id="menu-toggle" type="button" className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
@@ -181,6 +181,61 @@ function App() {
                 <a href="https://mcprush.com/721189/synapse-memory-mcp" target="_blank" rel="noreferrer">MCPRUSH LISTING <ArrowUpRight size={14}/></a>
               </div>
             </aside>
+          </div>
+        </article>
+        <article className="case-study swarm-case-study" id="swarm-research">
+          <div className="case-study-header">
+            <div>
+              <p className="eyebrow">FEATURED RESEARCH / 02 · TWO RELATED TRACKS</p>
+              <h3>Building <em>resilient intelligence</em> for robot swarms.</h3>
+            </div>
+            <span className="case-study-status">MULTI-AGENT SYSTEMS · SIMULATION RESEARCH</span>
+          </div>
+          <div className="swarm-research-intro">
+            <p>Two complementary research efforts explore a shared challenge: how decentralized robot teams coordinate when communication is constrained, agents fail, or participants behave adversarially. They are separate implementations and research tracks—not one merged codebase or a single combined experiment.</p>
+          </div>
+          <div className="swarm-track-grid">
+            <section className="swarm-track">
+              <div className="swarm-track-top"><span>TRACK A / SWARMOS</span><span className="swarm-track-tag">PUBLIC RESEARCH FRAMEWORK</span></div>
+              <h4>Physically grounded resilience against anomalous agents.</h4>
+              <p className="swarm-track-question">Research question</p>
+              <p>Can a decentralized task-allocation system detect coordination messages that violate known physical or mission constraints, and recover tasks when a node is quarantined or disappears?</p>
+              <p className="swarm-track-question">Engineering approach</p>
+              <ul>
+                <li>CBBA-based decentralized task allocation with anomaly-aware bid and telemetry checks.</li>
+                <li>A fail-closed safety compiler for mission-manifest bounds and numerical validation.</li>
+                <li>Heartbeat-based recovery and task re-auction after agent failure or quarantine.</li>
+                <li>Injected packet loss, node failures and adversarial bidding scenarios, with baseline and ablation tooling.</li>
+              </ul>
+              <div className="swarm-track-links">
+                <a href="https://github.com/721189/SWARMOS" target="_blank" rel="noreferrer">SOURCE REPOSITORY <ArrowUpRight size={14}/></a>
+                <a href="https://github.com/721189/SWARMOS/blob/main/MANUSCRIPT.md" target="_blank" rel="noreferrer">RESEARCH MANUSCRIPT <ArrowUpRight size={14}/></a>
+                <a href="https://github.com/721189/SWARMOS/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noreferrer">THREAT MODEL <ArrowUpRight size={14}/></a>
+              </div>
+            </section>
+            <section className="swarm-track">
+              <div className="swarm-track-top"><span>TRACK B / TDMA-CBAA</span><span className="swarm-track-tag">COMPANION SIMULATION</span></div>
+              <h4>Consensus under scheduled, lossy communication.</h4>
+              <p className="swarm-track-question">Research question</p>
+              <p>What happens to decentralized task allocation when robots share a slotted radio channel, packets can be lost, and agents discard stale beliefs?</p>
+              <p className="swarm-track-question">Engineering approach</p>
+              <ul>
+                <li>Event-driven TDMA scheduling with configurable slot duration and two-stage packet loss.</li>
+                <li>Time-stamped belief ledgers with expiry, plus a dynamic TDMA scheduling extension.</li>
+                <li>Single-task CBAA allocation, drone-silence detection and task recovery.</li>
+                <li>Reproducible benchmark and analysis pipeline, with a Streamlit simulation interface.</li>
+              </ul>
+              <div className="swarm-track-links">
+                <a href="https://swarm-robotics.streamlit.app/" target="_blank" rel="noreferrer">OPEN LIVE SIMULATION <ArrowUpRight size={14}/></a>
+              </div>
+            </section>
+          </div>
+          <div className="swarm-research-boundary">
+            <span>RESEARCH SCOPE & LIMITATIONS</span>
+            <p>Both tracks are simulation and analytical research. The SWARMOS manuscript explicitly treats physical multi-UAV flight tests as future work; the TDMA-CBAA paper describes its radio layer as a communication abstraction rather than a physical-channel model. The manuscripts are research drafts, not claims of peer-reviewed publication or field-proven deployment. Numerical benchmark claims are intentionally omitted here until the experiment specifications, generated reports and manuscript tables are reconciled.</p>
+          </div>
+          <div className="swarm-research-footer">
+            <span>SHARED THEMES / DECENTRALIZATION · COMMUNICATION RESILIENCE · TASK RECOVERY · REPRODUCIBLE SIMULATION</span>
           </div>
         </article>
       </section>
