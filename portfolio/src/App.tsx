@@ -35,7 +35,12 @@ const workflow = [
 
 
 function App() {
-  const [menu,setMenu]=useState(false);\n  const [heroReady,setHeroReady]=useState(false);\n  useEffect(()=>{\n    const timer=window.setTimeout(()=>setHeroReady(true),180);\n    return ()=>window.clearTimeout(timer);\n  },[]);
+  const [menu,setMenu]=useState(false);
+  const [heroReady,setHeroReady]=useState(false);
+  useEffect(()=>{
+    const timer=window.setTimeout(()=>setHeroReady(true),180);
+    return ()=>window.clearTimeout(timer);
+  },[]);
   const reduce=useReducedMotion();
   const reveal={hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:0.65}}};
   const close=()=>setMenu(false);
