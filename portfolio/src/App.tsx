@@ -43,6 +43,7 @@ function App() {
   },[]);
   useEffect(()=>{
     if(!menu) return;
+    document.querySelector<HTMLAnchorElement>("#primary-navigation a")?.focus();
     const handleKeyDown=(event:KeyboardEvent)=>{
       if(event.key==="Escape"){
         setMenu(false);
