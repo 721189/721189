@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, Github, Cpu, Orbit, Menu, X, Activity,
   Layers3, Radio, Globe2, Workflow, Database, ShieldCheck, Code2,
-  MessageSquare, CheckCircle2, Mail
+  MessageSquare, CheckCircle2, Mail, Award
 } from "lucide-react";
 import "./business.css";
 
@@ -33,7 +33,6 @@ const workflow = [
   ["04","Handoff cleanly","Deliver code, setup notes and known limitations so the team can maintain the result."]
 ];
 
-
 function App() {
   const [menu,setMenu]=useState(false);
   const [heroReady,setHeroReady]=useState(false);
@@ -62,7 +61,7 @@ function App() {
     <header className="topbar">
       <a className="brand" href="#home" onClick={close}><span className="brand-mark" aria-hidden="true">S<span>.</span></span><span className="brand-name">Shivam Singh</span></a>
       <nav id="primary-navigation" className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">
-        {[["Services","#services"],["Work","#projects"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
+        { [["Services","#services"],["Work","#projects"],["Recognition","#achievements"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>
       <a className="nav-cta" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={14}/></a>
       <button id="menu-toggle" type="button" className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
@@ -142,15 +141,50 @@ function App() {
         <div className="project-footnote"><span>01 / CODE & IMPLEMENTATION</span><a href="https://pypi.org/project/synapse-memory-engine/" target="_blank" rel="noreferrer">SYNAPSE MEMORY PYPI PACKAGE <ArrowUpRight size={14}/></a></div>
       </section>
 
+      <section className="section-wrap achievements-section" id="achievements">
+        <div className="section-kicker"><span>04 / ECOSYSTEM RECOGNITION</span><span>VERIFIABLE MILESTONES</span></div>
+        <div className="section-heading"><h2>Built in public.<br/><em>Recognised in the ecosystem.</em></h2><p>Independent marketplace discovery, an official registry release and contributor recognition — with links to the original sources.</p></div>
+        <div className="achievement-grid">
+          <article className="achievement-card featured">
+            <div className="achievement-top"><span className="achievement-icon"><Award size={19}/></span><span className="achievement-kind">MARKETPLACE LISTING</span><span className="achievement-grade">GRADE A</span></div>
+            <p className="achievement-source">MCPRUSH · INDEPENDENTLY DISCOVERED</p>
+            <h3>Synapse Memory MCP</h3>
+            <p className="achievement-description">MCPRush added the Synapse Memory MCP listing after discovering the published PyPI package. The listing is free and currently unclaimed; publisher ownership has not been claimed.</p>
+            <div className="achievement-stats">
+              <div><strong>97/100</strong><span>TRUST SCORE</span></div>
+              <div><strong>3,318</strong><span>DOWNLOADS SHOWN</span></div>
+              <div><strong>357</strong><span>DOWNLOADS / 30D</span></div>
+            </div>
+            <p className="achievement-footnote">Marketplace snapshot: 12 Dec 2026. Metrics can change; shown as captured.</p>
+            <a className="achievement-link" href="https://mcprush.com/721189/synapse-memory-mcp" target="_blank" rel="noreferrer">VIEW MCPRUSH LISTING <ArrowUpRight size={15}/></a>
+          </article>
+          <article className="achievement-card">
+            <div className="achievement-top"><span className="achievement-icon"><Globe2 size={19}/></span><span className="achievement-kind">OFFICIAL ECOSYSTEM PUBLICATION</span></div>
+            <p className="achievement-source">MODEL CONTEXT PROTOCOL</p>
+            <h3>Published to the official MCP Registry</h3>
+            <p className="achievement-description">Synapse Memory MCP v1.5.2 was published through the repository's release workflow, with package verification and registry publication.</p>
+            <div className="achievement-detail"><strong>v1.5.2</strong><span>7 DEC 2026</span><span>Apache-2.0</span></div>
+            <a className="achievement-link" href="https://github.com/721189/Synapse-Memory" target="_blank" rel="noreferrer">VIEW RELEASE & REPOSITORY <ArrowUpRight size={15}/></a>
+          </article>
+          <article className="achievement-card">
+            <div className="achievement-top"><span className="achievement-icon"><Award size={19}/></span><span className="achievement-kind">CONTRIBUTOR RECOGNITION</span></div>
+            <p className="achievement-source">XERJ CORPUS HUB</p>
+            <h3>Listed as a contributor</h3>
+            <p className="achievement-description">Contributor recognition linked from the Synapse Memory project. See the public contributor profile for the source record.</p>
+            <a className="achievement-link" href="https://hub.xerj.org/contributors/721189" target="_blank" rel="noreferrer">VIEW CONTRIBUTOR PROFILE <ArrowUpRight size={15}/></a>
+          </article>
+        </div>
+      </section>
+
       <section className="section-wrap process-section" id="process">
-        <div className="section-kicker"><span>04 / DELIVERY APPROACH</span><span>HOW WORK GETS DONE</span></div>
+        <div className="section-kicker"><span>05 / DELIVERY APPROACH</span><span>HOW WORK GETS DONE</span></div>
         <div className="process-heading"><h2>Clear scope.<br/><em>Clean handoff.</em></h2><p>A straightforward collaboration model that protects the team’s time and keeps progress reviewable.</p></div>
         <div className="process-grid">{workflow.map(([number,title,description])=><article className="process-step" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
         <div className="paid-pilot"><div><MessageSquare size={19}/><strong>Start with a paid, well-defined milestone.</strong></div><p>Share the requirement, current stack, constraints and expected outcome. We can confirm fit and scope before any implementation begins.</p></div>
       </section>
 
       <section className="section-wrap research-section" id="research">
-        <div className="section-kicker"><span>05 / TECHNICAL INTERESTS</span><span>RESEARCH FRONTIER</span></div>
+        <div className="section-kicker"><span>06 / TECHNICAL INTERESTS</span><span>RESEARCH FRONTIER</span></div>
         <div className="research-grid">
           <div><h2>Systems at the<br/><em>edge of autonomy.</em></h2><p className="research-intro">Alongside product engineering, I explore how intelligent systems coordinate, make decisions and remain dependable when the environment is uncertain.</p></div>
           <div className="research-items">{[
@@ -163,7 +197,7 @@ function App() {
       </section>
 
       <section className="section-wrap toolkit-section">
-        <div className="section-kicker"><span>06 / THE TOOLBOX</span><span>TECHNICAL PRACTICE</span></div>
+        <div className="section-kicker"><span>07 / THE TOOLBOX</span><span>TECHNICAL PRACTICE</span></div>
         <div className="toolkit-grid"><h2>Tools are the<br/><em>means, not the goal.</em></h2><div className="tool-groups">
           <div><span>LANGUAGES</span><p>Python <b>/</b> TypeScript <b>/</b> JavaScript <b>/</b> SQL <b>/</b> C++</p></div>
           <div><span>APPLICATIONS</span><p>React <b>/</b> Next.js <b>/</b> FastAPI <b>/</b> Node.js</p></div>
@@ -173,7 +207,7 @@ function App() {
       </section>
 
       <section className="contact-section" id="contact"><div className="contact-orb"/><div className="section-wrap contact-inner">
-        <div className="section-kicker"><span>07 / START A CONVERSATION</span><span>REMOTE COLLABORATION</span></div>
+        <div className="section-kicker"><span>08 / START A CONVERSATION</span><span>REMOTE COLLABORATION</span></div>
         <p className="eyebrow">NEED AN EXTRA ENGINEERING HAND?</p>
         <h2>Let’s move your<br/><em>next deliverable.</em></h2>
         <p className="contact-copy">Whether you’re an agency with a development backlog or a business owner planning a website or workflow tool, share the goal, timeline and any existing materials. I’ll review the requirements and reply with a realistic scope and next step.</p>
