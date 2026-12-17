@@ -84,8 +84,8 @@ function App() {
           <div className="hero-meta"><span><span className="tiny-dot"/> IIT MADRAS · BS DATA SCIENCE</span><span>REMOTE · INDIA</span></div>
         </div>
         <div className="hero-visual">
-          <div className="visual-label top"><span>FIG 01 / SYSTEM CORE</span><span>INTERACTIVE MODEL</span></div>
-          {heroReady ? <Suspense fallback={<div className="scene scene-fallback" aria-label="Loading interactive system model" />}><HeroScene/></Suspense> : <div className="scene scene-fallback" aria-label="Interactive system model loading" />}
+          <div className="visual-label top"><span>FIG 01 / SYSTEM CORE</span><span>ANIMATED MODEL</span></div>
+          {heroReady ? <Suspense fallback={<div className="scene scene-fallback" aria-label="Loading animated system model" />}><HeroScene/></Suspense> : <div className="scene scene-fallback" aria-label="Animated system model loading" />}
           <div className="visual-coordinates">AI ENGINEERING / 001<br/>FULL-STACK SYSTEMS</div>
           <div className="orbit-tag tag-one"><Cpu size={13}/> AI SYSTEMS</div>
           <div className="orbit-tag tag-two"><Orbit size={13}/> PRODUCT ENGINEERING</div>
