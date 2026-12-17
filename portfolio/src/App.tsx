@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, Github, Cpu, Orbit, Menu, X, Activity,
@@ -35,7 +35,7 @@ const workflow = [
 
 
 function App() {
-  const [menu,setMenu]=useState(false);
+  const [menu,setMenu]=useState(false);\n  const [heroReady,setHeroReady]=useState(false);\n  useEffect(()=>{\n    const timer=window.setTimeout(()=>setHeroReady(true),180);\n    return ()=>window.clearTimeout(timer);\n  },[]);
   const reduce=useReducedMotion();
   const reveal={hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:0.65}}};
   const close=()=>setMenu(false);
@@ -69,7 +69,7 @@ function App() {
         </div>
         <div className="hero-visual">
           <div className="visual-label top"><span>FIG 01 / SYSTEM CORE</span><span>INTERACTIVE MODEL</span></div>
-          <Suspense fallback={<div className="scene scene-fallback" aria-label="Loading interactive system model" />}><HeroScene/></Suspense>
+          {heroReady ? <Suspense fallback={<div className="scene scene-fallback" aria-label="Loading interactive system model" />}><HeroScene/></Suspense> : <div className="scene scene-fallback" aria-label="Interactive system model loading" />}
           <div className="visual-coordinates">AI ENGINEERING / 001<br/>FULL-STACK SYSTEMS</div>
           <div className="orbit-tag tag-one"><Cpu size={13}/> AI SYSTEMS</div>
           <div className="orbit-tag tag-two"><Orbit size={13}/> PRODUCT ENGINEERING</div>
