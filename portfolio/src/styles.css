@@ -271,3 +271,17 @@ h2 {
   .orbit-tag { min-height: 38px; font-size: 8px; }
   .visual-coordinates { display: none; }
 }
+
+
+/* Lightweight SVG system hero: GPU-friendly transform-only motion. */
+.hero-scene-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-orbit{transform-box:fill-box;transform-origin:center;animation:hero-orbit-spin 54s linear infinite}
+.orbit-b{animation-duration:72s;animation-direction:reverse}
+.orbit-c{animation-duration:88s}
+.hero-network{transform-box:fill-box;transform-origin:center;animation:hero-network-drift 38s ease-in-out infinite alternate}
+.hero-core-ring{transform-box:fill-box;transform-origin:center;animation:hero-core-pulse 5s ease-in-out infinite}
+.scene-fallback{background:radial-gradient(circle at 50% 50%,rgba(50,160,190,.16),rgba(111,95,180,.06) 38%,transparent 70%)}
+@keyframes hero-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes hero-network-drift{to{transform:rotate(8deg) scale(1.015)}}
+@keyframes hero-core-pulse{50%{opacity:.45;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.hero-orbit,.hero-network,.hero-core-ring{animation:none}}
