@@ -41,6 +41,17 @@ function App() {
     const timer=window.setTimeout(()=>setHeroReady(true),180);
     return ()=>window.clearTimeout(timer);
   },[]);
+  useEffect(()=>{
+    if(!menu) return;
+    const handleKeyDown=(event:KeyboardEvent)=>{
+      if(event.key==="Escape"){
+        setMenu(false);
+        document.getElementById("menu-toggle")?.focus();
+      }
+    };
+    window.addEventListener("keydown",handleKeyDown);
+    return ()=>window.removeEventListener("keydown",handleKeyDown);
+  },[menu]);
   const reduce=useReducedMotion();
   const reveal={hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:0.65}}};
   const close=()=>setMenu(false);
@@ -53,7 +64,7 @@ function App() {
         {[["Services","#services"],["Work","#projects"],["About","#about"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}
       </nav>
       <a className="nav-cta" href="#contact">DISCUSS A PROJECT <ArrowUpRight size={14}/></a>
-      <button className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
+      <button id="menu-toggle" type="button" className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
     </header>
 
     <main>
